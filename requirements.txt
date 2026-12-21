@@ -1,0 +1,57 @@
+# SINAPS Map Viewer - Requirements
+# Python 3.8+
+
+# GUI Framework - PySide6 (Qt for Python)
+# Note: PySide6 includes WebEngine modules by default
+PySide6>=6.4.0
+
+# Alternative GUI Frameworks (uncomment if needed):
+# PyQt5>=5.15.0
+# PyQt5-sip>=12.8.0
+# PyQtWebEngine>=5.15.0
+#
+# PyQt6>=6.0.0
+# PyQt6-WebEngine>=6.0.0
+
+# Map Generation
+folium>=0.12.0
+branca>=0.4.2
+
+# Data Processing
+pandas>=1.3.0
+numpy>=1.21.0
+
+# GIS / Raster
+rasterio>=1.3.0          # GeoTIFF reading and reprojection
+pyproj>=3.4.0            # Coordinate reference system transformations (UTM→WGS84, etc.)
+Pillow>=9.0.0            # PNG/image generation for tile server
+cmocean>=2.0             # Oceanographic colormaps (bathymetry, etc.)
+pyshp>=2.3.0             # Shapefile (.shp) reading (pure Python, no C deps)
+shapely>=2.0.0           # Geometry simplification for contour/polyline layers
+
+# Database
+# sqlite3 is built-in, no external package needed
+
+# WebSocket / MQTT
+websockets>=10.0         # WebSocket client for live SINAPS data
+paho-mqtt>=1.6.0         # MQTT client
+
+# Real-time display
+pyqtgraph>=0.13.0        # Fast scientific plotting (PingFanWindow, SidescanWindow, etc.)
+matplotlib>=3.5.0        # Colormap application for live DTM PNG export (jet_r, viridis, etc.)
+
+# Survey data storage
+h5py>=3.7.0              # HDF5 mission file read/write (post-processing suite)
+
+# Utilities
+python-dateutil>=2.8.0
+
+# Development (optional)
+pytest>=7.0.0
+pytest-qt>=4.0.0
+black>=22.0.0
+flake8>=4.0.0
+
+# Documentation (optional)
+sphinx>=4.0.0
+sphinx-rtd-theme>=1.0.0

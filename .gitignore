@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyQt
+*.ui.autosave
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+/data/databases/*.db
+/data/exports/*.csv
+/data/cache/*
+/logs/*.log
+/logs/*.json
+/pins/*.json
+config/config.json
+
+# Keep directory structure
+!data/databases/.gitkeep
+!data/exports/.gitkeep
+!data/cache/.gitkeep
+!logs/.gitkeep
+
+# Backup files
+*.bak
+*_backup_*
+*.ui.backup
+
+# Test files (keep only production test)
+test_*.py
+test_*.bat
+preview_*.py
+RUN_*.bat
+TEST_*.bat
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Claude Code session data (logs, memory, transcripts)
+.claude/
+
+# Runtime / temp
+ws_log.txt
+nul
+
+# Mission recording data (binary — not source code)
+*.h5
+*.raw
+Missione/
+
+# Third-party software installations
+SiNAPS/
+old/
+
+# Large reference material (analyzed, documented in CLAUDE.md)
+Firmware_Blucy/
+manual2020.pdf
+
+# Bathymetry / orthomosaic outputs (data, not source — already-tracked ones stay tracked)
+*.tif
+*.tiff

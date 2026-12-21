@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsPanel</class>
+ <widget class="QWidget" name="SettingsPanel">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>380</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>350</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Settings Panel</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="leftMargin">
+    <number>10</number>
+   </property>
+   <property name="topMargin">
+    <number>10</number>
+   </property>
+   <property name="rightMargin">
+    <number>10</number>
+   </property>
+   <property name="bottomMargin">
+    <number>10</number>
+   </property>
+
+   <!-- DATABASE SECTION -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_database">
+     <property name="title">
+      <string> Database Sorgente</string>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_database">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_db">
+        <item>
+         <widget class="QLineEdit" name="lineEdit_db_path">
+          <property name="minimumSize">
+           <size>
+            <width>250</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="placeholderText">
+           <string>Seleziona file database .db...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_browse_db">
+          <property name="maximumSize">
+           <size>
+            <width>100</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="text">
+           <string> Browse...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QComboBox" name="comboBox_recent_dbs">
+        <property name="toolTip">
+         <string>Seleziona da database usati di recente</string>
+        </property>
+        <property name="placeholderText">
+         <string>Database recenti...</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- WEBSOCKET SECTION -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_websocket">
+     <property name="title">
+      <string> Connessione WebSocket</string>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <layout class="QFormLayout" name="formLayout_websocket">
+      <property name="horizontalSpacing">
+       <number>10</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>8</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_ws_uri">
+        <property name="text">
+         <string>URI WebSocket:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="lineEdit_ws_uri">
+        <property name="text">
+         <string>ws://localhost:10005/</string>
+        </property>
+        <property name="placeholderText">
+         <string>ws://hostname:port/</string>
+        </property>
+        <property name="toolTip">
+         <string>URI del server WebSocket SINAPS per modalità Live</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- CSV EXPORT SECTION (PLACEHOLDER) -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_csv_export">
+     <property name="title">
+      <string> Esportazione CSV</string>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <layout class="QFormLayout" name="formLayout_csv">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_csv_placeholder">
+        <property name="text">
+         <string>TODO: Implementare esportazione CSV</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: #FFA500; font-style: italic;</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- DISPLAY SECTION -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_display">
+     <property name="title">
+      <string>️ Visualizzazione</string>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <layout class="QFormLayout" name="formLayout_display">
+      <property name="horizontalSpacing">
+       <number>10</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>8</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_data_font_size">
+        <property name="text">
+         <string>Dimensione font dati:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spinBox_data_font_size">
+        <property name="minimum">
+         <number>8</number>
+        </property>
+        <property name="maximum">
+         <number>20</number>
+        </property>
+        <property name="value">
+         <number>12</number>
+        </property>
+        <property name="suffix">
+         <string> px</string>
+        </property>
+        <property name="toolTip">
+         <string>Dimensione del font per i dati dei sensori (Latitude, Roll, ecc.)</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_max_vessel">
+        <property name="text">
+         <string>Max punti vessel:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spinBox_max_vessel">
+        <property name="minimum">
+         <number>10</number>
+        </property>
+        <property name="maximum">
+         <number>10000</number>
+        </property>
+        <property name="value">
+         <number>50</number>
+        </property>
+        <property name="suffix">
+         <string> punti</string>
+        </property>
+        <property name="toolTip">
+         <string>Numero massimo di posizioni vessel da visualizzare</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_max_drone">
+        <property name="text">
+         <string>Max punti drone:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="spinBox_max_drone">
+        <property name="minimum">
+         <number>10</number>
+        </property>
+        <property name="maximum">
+         <number>10000</number>
+        </property>
+        <property name="value">
+         <number>50</number>
+        </property>
+        <property name="suffix">
+         <string> punti</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- UPDATE SECTION -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_update">
+     <property name="title">
+      <string> Aggiornamento Dati</string>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <layout class="QFormLayout" name="formLayout_update">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_refresh_interval">
+        <property name="text">
+         <string>Intervallo aggiornamento:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spinBox_refresh_interval">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>300</number>
+        </property>
+        <property name="value">
+         <number>5</number>
+        </property>
+        <property name="suffix">
+         <string> secondi</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- PLAYBACK SECTION -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_playback">
+     <property name="title">
+      <string>Modalità Playback</string>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <layout class="QFormLayout" name="formLayout_playback">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_playback_mode">
+        <property name="text">
+         <string>Modalità:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboBox_playback_mode">
+        <item>
+         <property name="text">
+          <string>Live (tempo reale)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Replay (rivedi dati storici)</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_replay_speed">
+        <property name="text">
+         <string>Velocità replay:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="doubleSpinBox_replay_speed">
+        <property name="minimum">
+         <double>0.1</double>
+        </property>
+        <property name="maximum">
+         <double>100.0</double>
+        </property>
+        <property name="value">
+         <double>5.0</double>
+        </property>
+        <property name="suffix">
+         <string>x</string>
+        </property>
+        <property name="toolTip">
+         <string>Velocità di riproduzione (1.0 = tempo reale, 5.0 = 5x più veloce)</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+
+   <!-- VERTICAL SPACER -->
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+
+   <!-- BOTTOM BUTTONS -->
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_reset_defaults">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>35</height>
+        </size>
+       </property>
+       <property name="text">
+        <string> Reset</string>
+       </property>
+       <property name="toolTip">
+        <string>Ripristina impostazioni di default</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_apply_settings">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>35</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Applica</string>
+       </property>
+       <property name="toolTip">
+        <string>Applica e salva le impostazioni</string>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 5px;
+}
+QPushButton:hover {
+    background-color: #45a049;
+}
+QPushButton:pressed {
+    background-color: #3d8b40;
+}</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

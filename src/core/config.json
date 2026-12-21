@@ -1,0 +1,86 @@
+{
+    "database": {
+        "db_path": "",
+        "last_used_dbs": []
+    },
+    "csv_export": {
+        "vessel_csv": "vessel_gnss.csv",
+        "drone_csv": "drone_usbl.csv",
+        "manual_pins_csv": "manual_pins.csv",
+        "export_directory": ".",
+        "auto_export": true
+    },
+    "map_display": {
+        "max_points_vessel": 50,
+        "max_points_drone": 50,
+        "zoom_factor": 1.0,
+        "show_vessel": true,
+        "show_drone": true,
+        "show_manual_pins": true,
+        "show_reference_point": false,
+        "reference_point": {
+            "lat": 0.0,
+            "lon": 0.0,
+            "name": "Reference Point"
+        }
+    },
+    "update": {
+        "auto_refresh_enabled": true,
+        "refresh_interval_seconds": 5,
+        "browser_auto_refresh": true,
+        "browser_refresh_interval_seconds": 15
+    },
+    "manual_pins": {
+        "default_color": "red",
+        "default_icon": "info-sign",
+        "auto_save": true,
+        "show_timestamp": true,
+        "available_colors": [
+            "red",
+            "blue",
+            "green",
+            "purple",
+            "orange",
+            "darkred",
+            "lightred",
+            "beige",
+            "darkblue",
+            "darkgreen",
+            "cadetblue",
+            "darkpurple",
+            "white",
+            "pink",
+            "lightblue",
+            "lightgreen",
+            "gray",
+            "black",
+            "lightgray"
+        ],
+        "available_icons": [
+            "info-sign",
+            "flag",
+            "star",
+            "warning-sign",
+            "record",
+            "bookmark",
+            "home",
+            "leaf",
+            "question-sign",
+            "ok-sign",
+            "remove-sign"
+        ]
+    },
+    "gui": {
+        "window_width": 1400,
+        "window_height": 900,
+        "settings_panel_width": 350,
+        "theme": "default",
+        "language": "it"
+    },
+    "advanced": {
+        "enable_debug_mode": false,
+        "log_file": "sinaps_viewer.log",
+        "cache_enabled": true,
+        "max_history_entries": 1000
+    }
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USBL Live Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+        }
+        #map {
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Custom marker styles */
+        .vessel-marker {
+            background-color: #4CAF50;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+        }
+
+        .target-marker {
+            background-color: #2196F3;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+        }
+
+        /* Popup styles */
+        .leaflet-popup-content {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .popup-header {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .popup-info {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // =====================================================================
+        // MAP INITIALIZATION
+        // =====================================================================
+
+        // Initialize map centered on default location
+        var map = L.map('map', {
+            center: [45.0, 9.0],
+            zoom: 13,
+            zoomControl: true,
+            preferCanvas: true  // Better performance for many markers
+        });
+
+        // Default base layer (OpenStreetMap)
+        var osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Layer groups for different data types
+        var vesselLayer = L.layerGroup().addTo(map);
+        var targetLayer = L.layerGroup().addTo(map);
+        var vesselTrailLayer = L.layerGroup().addTo(map);
+        var targetTrailLayer = L.layerGroup().addTo(map);
+
+        // Store markers by ID for updates
+        var vesselMarkers = {};
+        var targetMarkers = {};
+
+        // Store trail polylines
+        var vesselTrails = {};
+        var targetTrails = {};
+
+        // Custom tile layer (for local maps)
+        var customLayer = null;
+
+        // =====================================================================
+        // LAYER MANAGEMENT
+        // =====================================================================
+
+        function setCustomTileLayer(url, options) {
+            // Remove existing custom layer
+            if (customLayer) {
+                map.removeLayer(customLayer);
+            }
+
+            // Add new custom layer
+            customLayer = L.tileLayer(url, options || {
+                maxZoom: 19,
+                attribution: 'Custom Map'
+            });
+
+            // Replace base layer
+            map.removeLayer(osmLayer);
+            customLayer.addTo(map);
+
+            console.log('[Map] Custom tile layer set:', url);
+        }
+
+        function resetToOSM() {
+            if (customLayer) {
+                map.removeLayer(customLayer);
+                customLayer = null;
+            }
+            osmLayer.addTo(map);
+            console.log('[Map] Reset to OSM layer');
+        }
+
+        // =====================================================================
+        // VESSEL MARKER MANAGEMENT
+        // =====================================================================
+
+        function updateVesselMarker(id, lat, lon, data) {
+            var marker = vesselMarkers[id];
+
+            if (!marker) {
+                // Create new marker
+                marker = L.circleMarker([lat, lon], {
+                    radius: 8,
+                    fillColor: '#4CAF50',
+                    color: '#ffffff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                });
+
+                marker.addTo(vesselLayer);
+                vesselMarkers[id] = marker;
+
+                console.log('[Map] Created vessel marker:', id);
+            } else {
+                // Update existing marker position
+                marker.setLatLng([lat, lon]);
+            }
+
+            // Update popup
+            var popupContent = '<div class="popup-header">Vessel: ' + (data.name || id) + '</div>';
+            popupContent += '<div class="popup-info">Lat: ' + lat.toFixed(6) + '°</div>';
+            popupContent += '<div class="popup-info">Lon: ' + lon.toFixed(6) + '°</div>';
+
+            if (data.alt !== undefined) {
+                popupContent += '<div class="popup-info">Alt: ' + data.alt.toFixed(2) + ' m</div>';
+            }
+            if (data.heading !== undefined) {
+                popupContent += '<div class="popup-info">Heading: ' + data.heading.toFixed(1) + '°</div>';
+            }
+            if (data.timestamp) {
+                popupContent += '<div class="popup-info">Time: ' + data.timestamp + '</div>';
+            }
+
+            marker.bindPopup(popupContent);
+        }
+
+        function addVesselTrailPoint(id, lat, lon) {
+            if (!vesselTrails[id]) {
+                vesselTrails[id] = {
+                    points: [],
+                    polyline: null
+                };
+            }
+
+            var trail = vesselTrails[id];
+            trail.points.push([lat, lon]);
+
+            // Limit trail length (keep last 500 points)
+            if (trail.points.length > 500) {
+                trail.points.shift();
+            }
+
+            // Update or create polyline
+            if (trail.polyline) {
+                trail.polyline.setLatLngs(trail.points);
+            } else {
+                trail.polyline = L.polyline(trail.points, {
+                    color: '#4CAF50',
+                    weight: 2,
+                    opacity: 0.6
+                }).addTo(vesselTrailLayer);
+            }
+        }
+
+        // =====================================================================
+        // TARGET MARKER MANAGEMENT
+        // =====================================================================
+
+        function updateTargetMarker(id, lat, lon, data) {
+            var marker = targetMarkers[id];
+
+            if (!marker) {
+                // Create new marker
+                marker = L.circleMarker([lat, lon], {
+                    radius: 6,
+                    fillColor: '#2196F3',
+                    color: '#ffffff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                });
+
+                marker.addTo(targetLayer);
+                targetMarkers[id] = marker;
+
+                console.log('[Map] Created target marker:', id);
+            } else {
+                // Update existing marker position
+                marker.setLatLng([lat, lon]);
+            }
+
+            // Update popup
+            var popupContent = '<div class="popup-header">Target: ' + (data.name || id) + '</div>';
+            popupContent += '<div class="popup-info">Lat: ' + lat.toFixed(6) + '°</div>';
+            popupContent += '<div class="popup-info">Lon: ' + lon.toFixed(6) + '°</div>';
+
+            if (data.depth !== undefined) {
+                popupContent += '<div class="popup-info">Depth: ' + data.depth.toFixed(2) + ' m</div>';
+            }
+            if (data.timestamp) {
+                popupContent += '<div class="popup-info">Time: ' + data.timestamp + '</div>';
+            }
+
+            marker.bindPopup(popupContent);
+        }
+
+        function addTargetTrailPoint(id, lat, lon) {
+            if (!targetTrails[id]) {
+                targetTrails[id] = {
+                    points: [],
+                    polyline: null
+                };
+            }
+
+            var trail = targetTrails[id];
+            trail.points.push([lat, lon]);
+
+            // Limit trail length (keep last 500 points)
+            if (trail.points.length > 500) {
+                trail.points.shift();
+            }
+
+            // Update or create polyline
+            if (trail.polyline) {
+                trail.polyline.setLatLngs(trail.points);
+            } else {
+                trail.polyline = L.polyline(trail.points, {
+                    color: '#2196F3',
+                    weight: 2,
+                    opacity: 0.6,
+                    dashArray: '5, 5'
+                }).addTo(targetTrailLayer);
+            }
+        }
+
+        // =====================================================================
+        // UTILITY FUNCTIONS
+        // =====================================================================
+
+        function clearAllMarkers() {
+            vesselLayer.clearLayers();
+            targetLayer.clearLayers();
+            vesselMarkers = {};
+            targetMarkers = {};
+            console.log('[Map] Cleared all markers');
+        }
+
+        function clearAllTrails() {
+            vesselTrailLayer.clearLayers();
+            targetTrailLayer.clearLayers();
+            vesselTrails = {};
+            targetTrails = {};
+            console.log('[Map] Cleared all trails');
+        }
+
+        function setMapCenter(lat, lon, zoom) {
+            map.setView([lat, lon], zoom || map.getZoom());
+            console.log('[Map] Centered on:', lat, lon, 'zoom:', zoom || map.getZoom());
+        }
+
+        function fitBounds(bounds) {
+            // bounds = [[south, west], [north, east]]
+            map.fitBounds(bounds);
+            console.log('[Map] Fitted bounds:', bounds);
+        }
+
+        function getMapState() {
+            var center = map.getCenter();
+            return {
+                lat: center.lat,
+                lon: center.lng,
+                zoom: map.getZoom()
+            };
+        }
+
+        console.log('[Map] Leaflet map initialized');
+    </script>
+</body>
+</html>
