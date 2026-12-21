@@ -1,4 +1,4 @@
-# USBL GUI — Navigatore per Survey Marini
+# Survey Suite Multibeam — StreamER
 
 Sistema di navigazione e visualizzazione in tempo reale per operazioni di survey marino con ROV subacqueo (Blucy), sviluppato in Python con PySide6 e mappa interattiva Leaflet.
 
