@@ -2,7 +2,7 @@
 
 Sistema di navigazione e visualizzazione in tempo reale per operazioni di survey marino con ROV subacqueo (Blucy), sviluppato in Python con PySide6 e mappa interattiva Leaflet.
 
-![Version](https://img.shields.io/badge/version-2.2.0-blue)
+![Version](https://img.shields.io/badge/version-2.3.0-blue)
 ![Python](https://img.shields.io/badge/python-3.10+-green)
 ![License](https://img.shields.io/badge/license-MIT-orange)
 
@@ -202,7 +202,7 @@ USBL GUI/
 - [x] **MQTT sensor logging in HDF5** (v1.8): surveydriver acquisisce pa200/range, miniSVS/soundSpeed, miniSVS/pressure, miniCT/temperature, miniCT/conductivity; client MQTT v3.1.1 minimale (WinSock2, zero dipendenze esterne); dual timestamp (laptop + drone clock) per sync con BTH0; dataset /sensors HDF5 + raw file porta 9882
 - [x] **Auto-launch surveydriver** (v1.8): navigator lancia surveydriver.exe automaticamente all'avvio; passa `--mqtt-host` dalle impostazioni se MQTT abilitato; opzione "Mostra console (debug)" in Settings; processo terminato alla chiusura del navigator
 
-### Processing Suite 3D (v2.0 – v2.2)
+### Processing Suite 3D (v2.0 – v2.3)
 - [x] Processo separato a 5 tab (Missione / Config / Point Cloud / Griglia / Export), PyQtGraph OpenGL
 - [x] Georeferenziazione: lever arm completo (heading+pitch+roll), riferimento verticale MSL via altitude
 - [x] Caricamento **multi-file** (parti da auto-split, anche giornate diverse) concatenate come unica missione
@@ -210,9 +210,9 @@ USBL GUI/
 - [x] Visualizzazione: legenda profondità, **scale bar di zoom**, griglia metrica 10 m, shading superficie opzionale
 - [x] surveydriver: **auto-split** per dimensione, water column su file/thread dedicato isolato, 3 dataset nav aggiuntivi (counter, validity_time, altitude_ref)
 - [x] **Progetto analizzato su disco** (v2.2): i soundings georeferenziati vengono salvati in un **progetto statico `.proc.h5`** (stile Qimera) invece di stare in RAM → nessun MemoryError su dataset da centinaia di milioni di punti (es. due giornate ~507 M soundings). Georef in streaming su disco; grid / point cloud / export rileggono il file a blocchi. Coordinate float64, datum MSL, sidecar `.json` con config + file sorgente. Gridding: mean/min/max in singola passata streaming, median a bande di latitudine (RAM limitata)
-- [x] **Riapertura progetto** (v2.2): un `.proc.h5` già analizzato è **autosufficiente** (soundings + traiettoria + config/sorgenti incorporati) e si riapre direttamente, senza ricaricare gli HDF5 né rifare la georeferenziazione
-- [x] **Pesatura per angolo di beam** (v2.2): media pesata nel gridding con `w = cos(θ)^p` — i beam esterni (grazing angle, rumorosi) pesano meno e il nadir domina, per una superficie più liscia (approccio ispirato a CUBE); canale `beam_angle` per-sounding salvato nel progetto
-- [x] **Ortomosaici multipli** (v2.2, Navigator): più GeoTIFF caricati insieme, ciascuno con opacità e visibilità indipendenti via pannello dock laterale (un tile server per layer)
+- [x] **Riapertura progetto** (v2.3): un `.proc.h5` già analizzato è **autosufficiente** (soundings + traiettoria + config/sorgenti incorporati) e si riapre direttamente, senza ricaricare gli HDF5 né rifare la georeferenziazione
+- [x] **Pesatura per angolo di beam** (v2.3): media pesata nel gridding con `w = cos(θ)^p` — i beam esterni (grazing angle, rumorosi) pesano meno e il nadir domina, per una superficie più liscia (approccio ispirato a CUBE); canale `beam_angle` per-sounding salvato nel progetto
+- [x] **Ortomosaici multipli** (v2.3, Navigator): più GeoTIFF caricati insieme, ciascuno con opacità e visibilità indipendenti via pannello dock laterale (un tile server per layer)
 
 ### In sviluppo / pianificato
 - [ ] Correzione SVP (profilo velocità del suono: cast miniSVS + ray-tracing) — qualità batimetrica sui beam esterni
